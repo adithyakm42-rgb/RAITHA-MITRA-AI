@@ -1,105 +1,184 @@
-# RAITHA MITRA AI (ರೈತ ಮಿತ್ರ) 🌾
+# 🌾 RAITHA MITRA AI
 
-> **Karnataka & All-India Farmer Market Intelligence Platform**  
-> *Phase 1 Foundation: Monorepo Architecture, Emerald Design System, Bilingual Localization, FastAPI, PostgreSQL/SQLAlchemy, and Docker Compose.*  
-> *Phase 2 Data Engine: Government Agricultural Market Data Ingestion Pipeline (data.gov.in Agmarknet), Schema Migrations, Validation, Normalization, and APScheduler Worker.*
+### AI-Powered Agricultural Market Intelligence & Price Analytics Platform
+
+RAITHA MITRA AI is an agricultural market intelligence platform designed to help users explore historical mandi prices, understand market trends, and build data-driven insights into agricultural commodity markets.
+
+The platform uses historical market price data and a data pipeline to organize, validate, store, and analyze agricultural market information.
+
+## 🚀 Project Features
+
+- **Historical Market Data:** Access and manage millions of historical agricultural market price records.
+- **Data Pipeline:** Data ingestion, validation, normalization, and duplicate detection.
+- **Market Coverage:** Karnataka market data covering districts, markets, and commodities.
+- **Pipeline Dashboard:** Monitor dataset statistics and data synchronization activities.
+- **Synchronization Logging:** Track manual and scheduled data synchronization.
+- **REST API:** Backend API built using FastAPI.
+- **Scheduled Sync:** Automated data synchronization using APScheduler.
+- **Database Storage:** Structured storage using SQLAlchemy and SQLite.
+- **AI/Data Science Foundation:** Historical datasets prepared for future analytics and forecasting applications.
+
+## 📊 Dataset Overview
+
+| Metric | Value |
+|---|---:|
+| Historical Records | 3,369,761 |
+| State | Karnataka |
+| Districts | 28 |
+| Markets | 320 |
+| Commodities | 209 |
+| Data Start Date | 10 January 2001 |
+| Latest Data Date | 29 November 2026 |
+
+## 🏗️ Architecture
+
+```text
+Agricultural Data Source
+        |
+        v
+Data Ingestion Pipeline
+        |
+        v
+Data Validation & Normalization
+        |
+        v
+Duplicate Detection
+        |
+        v
+Database Storage
+        |
+        v
+FastAPI Backend
+        |
+        v
+Frontend Dashboard
+        |
+        v
+Market Intelligence & Analytics
+```
+
+## 🛠️ Tech Stack
+
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite
+- APScheduler
+
+### Frontend
+- React
+- Vite
+- TypeScript
+
+### Data Engineering
+- Historical Data Processing
+- Data Validation
+- Data Normalization
+- Duplicate Detection
+- Scheduled Data Synchronization
+
+### Development Tools
+- Git
+- GitHub
+- VS Code
+
+## 📡 API Endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| `/health` | Backend health check |
+| `/api/v1/pipeline/dashboard` | Pipeline and historical dataset statistics |
+| `/api/v1/historical-sync/run` | Trigger historical synchronization |
+| `/api/v1/historical-sync/history` | View synchronization history |
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/adithyakm42-rgb/RAITHA-MITRA-AI.git
+cd RAITHA-MITRA-AI
+```
+
+### 2. Setup Backend
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the Backend
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Backend API:
+
+`http://127.0.0.1:8000`
+
+API Documentation:
+
+`http://127.0.0.1:8000/docs`
+
+## 🧪 Run Backend Tests
+
+From the backend directory:
+
+```powershell
+$env:PYTHONPATH="."
+python -m pytest -q
+```
+
+## 📈 Data Pipeline Monitoring
+
+The pipeline dashboard provides:
+
+- Total historical record count
+- Date range of historical data
+- State, district, market, and commodity coverage
+- Synchronization history
+- Successful, failed, and partial synchronization statistics
+- Latest synchronization information
+
+## 🔄 Data Synchronization
+
+The project supports:
+
+- Manual synchronization
+- Scheduled synchronization
+- Data validation
+- Duplicate detection
+- Sync logging and monitoring
+
+## 🎯 Project Goals
+
+- Improve accessibility to agricultural market price information.
+- Organize historical mandi price data for analytics.
+- Build a foundation for agricultural market intelligence.
+- Enable future AI-based price prediction and decision-support features.
+
+## 👨‍💻 Developer
+
+**Adithya K M**
+
+Engineering Student | Data Science | AI & Machine Learning
+
+GitHub: https://github.com/adithyakm42-rgb
 
 ---
 
-## 🏛️ Monorepo Architecture
-
-```
-RAITHA MITRA/
-├── backend/
-│   ├── alembic/                         # Database migration scripts & history
-│   │   └── versions/                    # Schema versions (001 initial, 002 Phase 2 ingestion)
-│   ├── app/
-│   │   ├── api/v1/endpoints/            # API endpoints: health, market prices, sync logs, crops
-│   │   ├── core/                        # Configuration (Pydantic Settings), database, exceptions
-│   │   ├── integrations/                # Government API client (data_gov_client.py)
-│   │   ├── models/                      # MarketPrice, DataSyncLog, RejectedRecord, Farmer, Crop
-│   │   ├── pipelines/                   # Ingestion pipelines
-│   │   │   ├── fetch_prices.py          # Multi-state pagination & debug logging
-│   │   │   ├── validate_prices.py       # Strict price, range, and date validation
-│   │   │   ├── normalize_prices.py      # State, district, market aliases, units, hashes
-│   │   │   └── sync_prices.py           # 10-step synchronization service
-│   │   ├── schemas/                     # Pydantic validation & computed freshness schemas
-│   │   └── workers/
-│   │       └── scheduler.py             # APScheduler background sync worker with process lock
-│   ├── tests/                           # 35 comprehensive automated tests
-│   │   └── fixtures/                    # Verified authentic data.gov.in JSON fixtures
-│   ├── requirements.txt                 # Backend dependencies
-│   └── Dockerfile
-├── frontend/                            # React + Vite + TypeScript + Tailwind
-├── docker-compose.yml                   # PostgreSQL 16 + FastAPI + React
-├── DATA_SOURCE_VALIDATION.md            # Data source verification gate report
-├── PHASE_2_IMPLEMENTATION.md            # Phase 2 engineering and verification report
-├── .env.example                         # Environment configuration template
-└── README.md                            # Operational guide
-```
-
----
-
-## 🚀 How to Run Locally on Windows (PowerShell)
-
-### Prerequisites
-- Python 3.11+
-- Node.js 20+
-
----
-
-### Step 1: Database Setup & Migrations
-
-```powershell
-cd "c:\Users\ADITYA\OneDrive\Desktop\RAITHA MITRA\backend"
-
-# Apply all Alembic migrations (including Phase 2 ingestion tables)
-python -m alembic upgrade head
-```
-
----
-
-### Step 2: Run Tests
-
-```powershell
-# Run backend pytest suite (35 tests verifying client, validation, normalization, sync, scheduler)
-python -m pytest tests/ -v
-
-# Run frontend vitest suite
-cd "c:\Users\ADITYA\OneDrive\Desktop\RAITHA MITRA\frontend"
-npm test
-```
-
----
-
-### Step 3: Run the Services
-
-Open separate Windows PowerShell windows:
-
-#### Window 1: Backend API Server
-```powershell
-cd "c:\Users\ADITYA\OneDrive\Desktop\RAITHA MITRA\backend"
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-```
-- Swagger Docs: http://127.0.0.1:8000/docs
-- Health Status: http://127.0.0.1:8000/health
-- Market Prices: http://127.0.0.1:8000/api/v1/market
-- Sync Logs: http://127.0.0.1:8000/api/v1/market/sync-logs
-
-#### Window 2: Background Data Ingestion Scheduler
-```powershell
-cd "c:\Users\ADITYA\OneDrive\Desktop\RAITHA MITRA\backend"
-
-# Start the automatic scheduler worker (runs every 360 min by default, with single-instance lock)
-python -m app.workers.scheduler
-
-# To trigger an immediate synchronization on startup before waiting:
-python -m app.workers.scheduler --now
-```
-
-#### Window 3: Frontend Farmer Dashboard
-```powershell
-cd "c:\Users\ADITYA\OneDrive\Desktop\RAITHA MITRA\frontend"
-npm run dev
-```
-- Farmer Dashboard: http://localhost:5173
+⭐ If you find this project interesting, consider exploring the repository.
