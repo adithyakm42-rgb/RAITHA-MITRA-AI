@@ -1,0 +1,80 @@
+{
+  "index_name": "9ef84268-d588-465a-a308-a864a43d0070",
+  "title": "Current Daily Price of Various Commodities from Various Markets (Mandi)",
+  "desc": "Current Daily Price of Various Commodities from Various Markets (Mandi)",
+  "created": 1591097217,
+  "updated": 1701168000,
+  "created_date": "2020-06-02T16:03:37Z",
+  "updated_date": "2026-11-28T06:00:00Z",
+  "active": "1",
+  "visualizable": "1",
+  "catalog_uuid": "c33f4448-4354-4f0f-8c3e-d9ea8e7bcf52",
+  "source": "data.gov.in",
+  "org_type": "Central",
+  "org": [
+    "Ministry of Agriculture and Farmers Welfare",
+    "Department of Agriculture and Farmers Welfare"
+  ],
+  "sector": ["Agriculture"],
+  "count": 5,
+  "limit": "100",
+  "offset": "0",
+  "total": 5,
+  "records": [
+    {
+      "state": "Karnataka",
+      "district": "Mandya",
+      "market": "APMC Mandya",
+      "commodity": "Ragi (Finger Millet)",
+      "variety": "Local",
+      "arrival_date": "28/11/2026",
+      "min_price": "3300",
+      "max_price": "3800",
+      "modal_price": "3600"
+    },
+    {
+      "state": "karnataka",
+      "district": "mysore",
+      "market": "Mysore (Bandipalya)",
+      "commodity": "Paddy(Dhan)(Common)",
+      "variety": "Sona Masuri",
+      "arrival_date": "28/11/2026",
+      "min_price": "2400",
+      "max_price": "2850",
+      "modal_price": "2650"
+    },
+    {
+      "state": "Karnataka",
+      "district": "Kolar",
+      "market": "Kolar Mandi",
+      "commodity": "Tomato",
+      "variety": "Hybrid",
+      "arrival_date": "28/11/2026",
+      "min_price": "1900",
+      "max_price": "2500",
+      "modal_price": "2200"
+    },
+    {
+      "state": "Maharashtra",
+      "district": "Nasik",
+      "market": "Lasalgaon(Niphad)",
+      "commodity": "Onion",
+      "variety": "Red",
+      "arrival_date": "28/11/2026",
+      "min_price": "2800",
+      "max_price": "3600",
+      "modal_price": "3200"
+    },
+    {
+      "state": "Maharashtra",
+      "district": "Poona",
+      "market": "Pune APMC",
+      "commodity": "Sugarcane",
+      "variety": "Normal",
+      "arrival_date": "28/11/2026",
+      "min_price": "3100",
+      "max_price": "3450",
+      "modal_price": "3300"
+    }
+  ]
+}

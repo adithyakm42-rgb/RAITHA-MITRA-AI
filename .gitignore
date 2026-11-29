@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Python virtual environments
+.venv/
+env/
+venv/
+ENV/
+
+# Environment files
+.env
+.env.local
+
+# Databases
+*.db
+*.sqlite3
+raitha_mitra.db
+test_raitha_mitra.db
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker volume mounts
+pgdata/
+
+# Historical datasets
+backend/data/historical/*.parquet

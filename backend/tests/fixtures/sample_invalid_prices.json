@@ -1,0 +1,62 @@
+[
+  {
+    "state": "Karnataka",
+    "district": "Mandya",
+    "market": "Mandya",
+    "commodity": "Ragi",
+    "variety": "Local",
+    "arrival_date": "28/11/2026",
+    "min_price": "-500",
+    "max_price": "3500",
+    "modal_price": "3000",
+    "expected_rejection": "negative_or_zero_price"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Mysuru",
+    "market": "Mysuru",
+    "commodity": "Paddy",
+    "variety": "Common",
+    "arrival_date": "28/11/2026",
+    "min_price": "4000",
+    "max_price": "3000",
+    "modal_price": "3500",
+    "expected_rejection": "min_price_exceeds_max_price"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Kolar",
+    "market": "Kolar",
+    "commodity": "Tomato",
+    "variety": "Local",
+    "arrival_date": "28/11/2026",
+    "min_price": "1500",
+    "max_price": "2500",
+    "modal_price": "3000",
+    "expected_rejection": "modal_price_out_of_range"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Nashik",
+    "market": "Lasalgaon",
+    "commodity": "Onion",
+    "variety": "Red",
+    "arrival_date": "99/99/9999",
+    "min_price": "2000",
+    "max_price": "2500",
+    "modal_price": "2200",
+    "expected_rejection": "unparseable_date_format"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Pune",
+    "market": "Pune",
+    "commodity": "",
+    "variety": "Normal",
+    "arrival_date": "28/11/2026",
+    "min_price": "2000",
+    "max_price": "2500",
+    "modal_price": "2200",
+    "expected_rejection": "missing_required_field_commodity"
+  }
+]
