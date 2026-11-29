@@ -1,3 +1,6 @@
+[![Backend Tests](https://github.com/adithyakm42-rgb/RAITHA-MITRA-AI/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/adithyakm42-rgb/RAITHA-MITRA-AI/actions/workflows/backend-tests.yml)
+
+
 # 🌾 RAITHA MITRA AI
 
 ### AI-Powered Agricultural Market Intelligence & Price Analytics Platform
